@@ -21,7 +21,6 @@ struct ContentView: View {
                 Spacer()
                 Image("logo")
                 Spacer()
-                
                 HStack{
                     Spacer()
                     Image("card2")
