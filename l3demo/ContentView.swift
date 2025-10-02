@@ -8,13 +8,19 @@
 import SwiftUI
 
 struct ContentView: View {
+  @State var Playercard = "card7"
+    @State var CPUcard = "card8"
+    @State var Playerscore:Int = 0
+    @State private var CPUscore:Int = 0
+    
+    
+    
     var body: some View {
         ZStack{
             Image("background-plain")
                 .resizable()
                 .ignoresSafeArea()
                 .scaledToFill()
-            
             
             VStack {
                 Spacer()
@@ -23,13 +29,20 @@ struct ContentView: View {
                 Spacer()
                 HStack{
                     Spacer()
-                    Image("card2")
+                    Image(Playercard)
                     Spacer()
-                    Image("card3")
+                    Image(CPUcard)
                     Spacer()
                 }
                 Spacer()
-                Image("button")
+                
+                
+               Button(action: {
+                    deal()
+                }, label: {
+                    Image("button")
+                })
+                
                 Spacer()
                 HStack{
                     Spacer()
@@ -38,14 +51,14 @@ struct ContentView: View {
                             .font(.headline)
                             .padding()
 
-                        Text("0")
+                        Text(String(Playerscore))
                             .font(.title)
                     }
                     Spacer()
                     VStack{   Text("CPU")
                             .padding()
                             .font(.headline)
-                        Text("0")
+                        Text(String(CPUscore))
                             .font(.title)
                         
                     }
@@ -59,7 +72,32 @@ struct ContentView: View {
             .padding()
         }
     }
-}
+    
+    func deal(){
+        var Player = Int.random(in: 2...14)
+        var CPU = Int.random(in: 2...14)
+        
+        print("deal card1")
+        Playercard = "card" + String(Player)
+        CPUcard = "card" + String(CPU)
+        
+        if Player > CPU{
+            Playerscore += 1
+        }
+        else if Player < CPU {
+            CPUscore += 1}
+            else {
+            }
+        }
+        
+    }
+    
+    
+    
+    
+    
+
+
 
 #Preview {
     ContentView()
